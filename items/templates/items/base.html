@@ -1,0 +1,19 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Electronics Shop Inventory System{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'items/css/style.css' %}">
+</head>
+<body>
+    <main>
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+    <footer>&copy; 2026 Ziuke Infotech (OPC) Private Limited. All rights reserved.</footer>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

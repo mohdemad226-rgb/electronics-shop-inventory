@@ -1,0 +1,14 @@
+{% extends 'items/base.html' %}
+{% block title %}Home - Electronics Shop Inventory System{% endblock %}
+{% block content %}
+<div class="center">
+    <h1>Electronics Shop Inventory System</h1>
+    <p class="welcome">
+        Welcome! This application helps an electronics shop keep track of its items.
+        You can store each item's name, brand, model number and price, and easily
+        add, view, edit or delete records whenever needed.
+    </p>
+    <a href="{% url 'add_item' %}" class="btn btn-green">Add Item</a>
+    <a href="{% url 'item_list' %}" class="btn">View Items</a>
+</div>
+{% endblock %}

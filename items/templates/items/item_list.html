@@ -1,0 +1,37 @@
+{% extends 'items/base.html' %}
+{% block title %}All Items{% endblock %}
+{% block content %}
+<h2>All Items</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Sl. No.</th>
+            <th>Item Name</th>
+            <th>Brand</th>
+            <th>Model Number</th>
+            <th>Price</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in items %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ item.item_name }}</td>
+            <td>{{ item.brand }}</td>
+            <td>{{ item.model_number }}</td>
+            <td>{{ item.price }}</td>
+            <td>
+                <a href="{% url 'edit_item' item.id %}" class="btn btn-sm">Edit</a>
+                <a href="{% url 'delete_item' item.id %}" class="btn btn-sm btn-red"
+                   onclick="return confirm('Delete this item?');">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="empty">No items found. Add your first item!</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+<a href="{% url 'add_item' %}" class="btn btn-green">Add Item</a>
+<a href="{% url 'home' %}" class="btn btn-grey">Home</a>
+{% endblock %}
